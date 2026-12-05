@@ -738,8 +738,11 @@ function initializeQuickActions() {
   }
 
   function box(inner, { fill, border }) {
+
+    const hasManyImages = JSON.stringify(inner).split('"image":').length > 2;
     return {
-      table: { widths: ['*'], dontBreakRows: true, body: [[{ stack: inner }]] },
+      table: { widths: ['*'], dontBreakRows: !hasManyImages, body: [[{ stack: inner }]] },
+      // table: { widths: ['*'], dontBreakRows: true, body: [[{ stack: inner }]] },
       layout: {
         hLineWidth: () => 0,
         vLineWidth: (i) => (i === 0 && border ? 3 : 0),

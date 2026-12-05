@@ -105,7 +105,9 @@ function generateContractHTML(data, lang = 'es') {
             dateOf: "de",
 
             noServicesDetail: "Sin servicios detallados adicionales.",
-            noExclusionsDefined: "No se han definido exclusiones específicas."
+            noExclusionsDefined: "No se han definido exclusiones específicas.",
+            dateLabel: "Fecha",
+            signatureLabel: "Firma y aclaración"
         },
         // Para inglés (en)
         en: {
@@ -156,7 +158,9 @@ function generateContractHTML(data, lang = 'es') {
             dateOf: "of",
 
             noServicesDetail: "No additional services detailed.",
-            noExclusionsDefined: "No specific exclusions have been defined."
+            noExclusionsDefined: "No specific exclusions have been defined.",
+            dateLabel: "Date",
+            signatureLabel: "Signature and printed name"
         }
     };
     const t = texts[lang];
@@ -167,10 +171,10 @@ function generateContractHTML(data, lang = 'es') {
     const serviciosExcluidosLines = data.serviciosExcluidos.split(/\r?\n/).filter(l => l.trim() !== "");
     const excluidosListItems = serviciosExcluidosLines.map(line => `<li class="ml-6 list-disc">${escapeHtml(line.trim())}</li>`).join('');
 
-    const serviciosDef = escapeHtml(data.serviciosDesc);
-    const representanteFull = `${data.saludo} ${data.nombreRepresentante}`;
-    const domicilioCompleto = `${data.domicilio}, ${data.ciudad}, ${data.pais}`;
-    const idCompleto = `${data.idTipo} ${data.idNumero}`;
+    const serviciosDef = escapeHtml(data.serviciosDesc.trim().replace(/\.$/, ''));
+    const representanteFull = escapeHtml(`${data.saludo} ${data.nombreRepresentante}`);
+    const domicilioCompleto = escapeHtml(`${data.domicilio}, ${data.ciudad}, ${data.pais}`);
+    const idCompleto = escapeHtml(`${data.idTipo} ${data.idNumero}`);
     const mesNombre = lang === 'es' ? data.mesLargo : data.mesLargoEn;
     
     const fechaLargaTexto = `${t.datePrefix} ${data.diaLargo} ${t.dateDay} ${mesNombre} ${t.dateOf} ${data.anoLargo}`;
@@ -191,7 +195,7 @@ function generateContractHTML(data, lang = 'es') {
         "<strong>Disponibilidad:</strong> Los servicios y datos garantizarán niveles operativos acordados.",
         "<strong>Legalidad y Protección de Datos:</strong> Cumplimiento de Ley 25.326 y normativa vigente."
     ] : [
-        "<strong>Confidentiality:</strong> <strong>CLIENTE</strong> information will be protected from unauthorized access.",
+        "<strong>Confidentiality:</strong> <strong>CLIENT</strong> information will be protected from unauthorized access.",
         "<strong>Integrity:</strong> Data will remain complete and accurate.",
         "<strong>Availability:</strong> Services and data will ensure agreed operational levels.",
         "<strong>Legality and Data Protection:</strong> Compliance with Law 25.326 and current regulations."
@@ -249,91 +253,74 @@ function generateContractHTML(data, lang = 'es') {
         ? `Los domicilios declarados en el encabezado serán válidos para notificaciones, salvo modificación notificada fehacientemente.`
         : `The addresses stated in the header will be valid for notifications, except for modification notified in writing.`;
 
-    // HTML completo
+    // HTML completo. Cada cláusula va en un <section class="nda-section"> (deja un espacio entre
+    // punto y punto) y el bloque de firmas en un .keep-together, que el PDF nunca parte entre hojas.
+    const sec = (title, body) => `<section class="nda-section">\n<h2>${title}</h2>\n${body}\n</section>`;
     return `
         <div class="text-xs text-right text-gray-500 mb-2">${t.headerBadge}</div>
         <h1 class="text-2xl font-bold text-center mb-4">${t.title}</h1>
-        <p class="text-center text-sm mb-4">${t.betweenParties} <strong>Prodismo SRL</strong> ${t.and} <strong>${escapeHtml(data.proveedor)}</strong><br> (${t.headerBadge})</p><br>
-        
-        <h2>${t.partiesTitle}</h2>
-        <p>${t.partiesParagraph
+        <p class="text-center text-sm mb-4">${t.betweenParties} <strong>Prodismo SRL</strong> ${t.and} <strong>${escapeHtml(data.proveedor)}</strong><br> (${t.headerBadge})</p>
+
+        ${sec(t.partiesTitle, `<p>${t.partiesParagraph
             .replace('%CLIENTE%', escapeHtml(data.nombreResponsable))
             .replace('%CARGO%', escapeHtml(data.cargoFirmante))
             .replace('%PROVEEDOR%', escapeHtml(data.proveedor))
             .replace('%REPRESENTANTE%', representanteFull)
             .replace('%ID%', idCompleto)
             .replace('%DOMICILIO%', domicilioCompleto)
-        }</p>
+        }</p>`)}
 
-        <h2>${t.objectTitle}</h2>
-        <p>${t.objectPurpose}</p>
+        ${sec(t.objectTitle, `<p>${t.objectPurpose}</p>
         <ul class="list-disc ml-8 space-y-1">
             ${t.objectPoints.map(point => `<li>${point}</li>`).join('')}
         </ul>
-        <p class="mt-1">${t.objectApplicability}</p>
+        <p class="mt-1">${t.objectApplicability}</p>`)}
 
-        <h2>${t.definitionsTitle}</h2>
-        <p>${t.confidentialityLabel} ${confidentialityDef}</p>
+        ${sec(t.definitionsTitle, `<p>${t.confidentialityLabel} ${confidentialityDef}</p>
         <p>${t.coveredLabel} ${escapeHtml(data.informacionCubierta)}.</p>
         <p>${t.projectLabel} ${escapeHtml(data.proyecto)}.</p>
-        <p>${t.servicesLabel} ${servicesDefText}</p>
+        <p>${t.servicesLabel} ${servicesDefText}</p>`)}
 
-        <h2>${t.securityPrinciplesTitle}</h2>
-        <p>${t.providerCommitPrinciples}</p>
-        <ul class="list-disc ml-8">${principlesList.map(p => `<li>${p}</li>`).join('')}</ul>
+        ${sec(t.securityPrinciplesTitle, `<p>${t.providerCommitPrinciples}</p>
+        <ul class="list-disc ml-8">${principlesList.map(p => `<li>${p}</li>`).join('')}</ul>`)}
 
-        <h2>${t.obligationsTitle}</h2>
-        <p>${t.providerCommitObligations}</p>
-        <ul class="list-disc ml-8">${obligationsList.map(o => `<li>${o}</li>`).join('')}</ul>
+        ${sec(t.obligationsTitle, `<p>${t.providerCommitObligations}</p>
+        <ul class="list-disc ml-8">${obligationsList.map(o => `<li>${o}</li>`).join('')}</ul>`)}
 
-        <h2>${t.clientObligationsTitle}</h2>
-        <p>${clientObligationsText}</p>
+        ${sec(t.clientObligationsTitle, `<p>${clientObligationsText}</p>`)}
 
-        <h2>${t.scopeTitle}</h2>
-        <p>${t.providerWillProvide}</p>
+        ${sec(t.scopeTitle, `<p>${t.providerWillProvide}</p>
         ${alcanceListItems ? `<ul class="list-disc ml-8 mb-2">${alcanceListItems}</ul>` : `<p class="ml-4 italic">${t.noServicesDetail}</p>`}
-        
         <h3 class="text-md font-semibold mt-3">${t.excludedSubtitle}</h3>
-        ${excluidosListItems ? `<ul class="list-disc ml-8">${excluidosListItems}</ul>` : `<p class="ml-4 italic">${t.noExclusionsDefined}</p>`}
-        
-        <h2>${t.ipTitle}</h2>
-        <p>${ipText}</p>
+        ${excluidosListItems ? `<ul class="list-disc ml-8">${excluidosListItems}</ul>` : `<p class="ml-4 italic">${t.noExclusionsDefined}</p>`}`)}
 
-        <h2>${t.incidentTitle}</h2>
-        <p>${incidentText}</p>
+        ${sec(t.ipTitle, `<p>${ipText}</p>`)}
+        ${sec(t.incidentTitle, `<p>${incidentText}</p>`)}
+        ${sec(t.verificationTitle, `<p>${verificationText}</p>`)}
+        ${sec(t.returnTitle, `<p>${returnText}</p>`)}
+        ${sec(t.termTitle, `<p>${termText}</p>`)}
+        ${sec(t.terminationTitle, `<p>${terminationText}</p>`)}
+        ${sec(t.jurisdictionTitle, `<p>${jurisdictionText}</p>`)}
+        ${sec(t.addressesTitle, `<p>${addressesText}</p>`)}
 
-        <h2>${t.verificationTitle}</h2>
-        <p>${verificationText}</p>
-
-        <h2>${t.returnTitle}</h2>
-        <p>${returnText}</p>
-
-        <h2>${t.termTitle}</h2>
-        <p>${termText}</p>
-
-        <h2>${t.terminationTitle}</h2>
-        <p>${terminationText}</p>
-
-        <h2>${t.jurisdictionTitle}</h2>
-        <p>${jurisdictionText}</p>
-
-        <h2>${t.addressesTitle}</h2>
-        <p>${addressesText}</p>
-
-        <div class="mt-8 pt-4 border-t border-gray-300">
+        <div class="signature-block keep-together mt-8 pt-4 border-t border-gray-300">
             <p class="text-center">${t.signatureText} ${fechaLargaTexto}.</p>
-            <div class="flex flex-col md:flex-row justify-between gap-10 mt-6">
-                <div class="text-center flex-1">
+            <div class="signature-row">
+                <div class="signature-box">
                     <div class="font-bold">${t.clientLabel}</div>
-                    <div class="mt-4 mb-1">${escapeHtml(data.nombreResponsable)}</div>
-                    <div class="signature-line mx-auto w-48"></div>
+                    <div class="signature-space"></div>
+                    <div class="signature-line"></div>
+                    <div class="text-xs text-gray-500">${t.signatureLabel}</div>
+                    <div class="mt-1">${escapeHtml(data.nombreResponsable)}</div>
                     <div class="text-sm">${t.clientRole.replace('%CARGO%', escapeHtml(data.cargoFirmante))}</div>
-                    <div class="text-xs text-gray-500">Fecha: ${escapeHtml(data.fechaCorta)}</div>
+                    <div class="text-xs text-gray-500">${t.dateLabel}: ${escapeHtml(data.fechaCorta)}</div>
                 </div>
-                <div class="text-center flex-1">
+                <div class="signature-box">
                     <div class="font-bold">${escapeHtml(data.proveedor)}</div>
-                    <div class="mt-4 mb-1">${representanteFull}</div>
-                    <div class="signature-line mx-auto w-48"></div>
+                    <div class="signature-space"></div>
+                    <div class="signature-line"></div>
+                    <div class="text-xs text-gray-500">${t.signatureLabel}</div>
+                    <div class="mt-1">${representanteFull}</div>
                     <div class="text-sm">${t.providerRole}</div>
                     <div class="text-xs text-gray-500">${idCompleto}</div>
                 </div>
@@ -445,158 +432,121 @@ function resetToExample() {
 document.getElementById('resetBtn').addEventListener('click', resetToExample);
 document.getElementById('backBtn').addEventListener('click', () => window.history.back());
 
-// ---------- Generación de PDF con header/footer y SweetAlert2 ----------
-// Función auxiliar para agregar una imagen dividida en páginas
+// ---------- Generación de PDF ----------
+// El contrato se dibuja con html2canvas y se corta en hojas A4 solo en los espacios entre bloques
+// (títulos, párrafos, ítems de lista y el bloque de firmas), así ningún bloque queda partido
+// entre dos hojas. Los títulos se mantienen con el bloque siguiente. El encabezado y el pie se
+// dibujan con jsPDF en todas las hojas, con el número de página.
 
-/**
- * Convierte una imagen larga en un PDF con saltos de página automáticos
- * @param {Object} doc - Instancia de jsPDF
- * @param {string} imgData - URL de la imagen (base64)
- * @param {number} imgWidth - Ancho de la imagen en mm (dentro del PDF)
- * @param {number} imgHeight - Alto total de la imagen en mm
- * @param {number} pageHeight - Alto de la página en mm (ej. 297)
- * @param {Object} margins - Márgenes { top, bottom, left, right } en mm
- */
-async function addImagesToPdf(doc, imgData, imgWidth, imgHeight, pageHeight, margins) {
-    // Altura útil del contenido dentro de una página (alto - márgenes)
-    const contentHeight = pageHeight - margins.top - margins.bottom;
-    
-    let heightLeft = imgHeight;     // Altura de imagen que aún falta por colocar
-    let yPosition = 0;              // Desplazamiento Y dentro de la imagen original
-    let pageNum = 1;
+const PDF_RENDER_WIDTH_PX = 760;   // ancho fijo de render: el corte de páginas no depende de la pantalla
+const PDF_SCALE = 2;               // resolución de la captura (1.5 a 3)
+const PDF_MARGINS = { top: 26, bottom: 20, left: 15, right: 15 }; // mm; arriba y abajo dejan lugar al encabezado y al pie
 
-    while (heightLeft > 0) {
-        // Determinar cuánto espacio ocupará esta página (mínimo entre lo que cabe y lo que queda)
-        const currentHeight = Math.min(contentHeight, heightLeft);
-        
-        // Si la altura a dibujar es cero o negativa, salir del bucle (evita páginas vacías)
-        if (currentHeight <= 0) break;
-
-        // Si no es la primera página, agregar una nueva hoja
-        if (pageNum > 1) {
-            doc.addPage();
-        }
-
-        // Crear un canvas temporal para extraer el fragmento correspondiente
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        const img = new Image();
-        img.src = imgData;
-
-        // Esperar a que la imagen se cargue para poder dibujar el fragmento
-        await new Promise((resolve) => {
-            img.onload = () => {
-                const sourceWidth = img.width;
-                const sourceHeight = img.height;
-
-                // Calcular coordenadas dentro de la imagen original
-                const sourceY = (yPosition / imgHeight) * sourceHeight;
-                const fragmentHeight = (currentHeight / imgHeight) * sourceHeight;
-
-                // Configurar el canvas con el tamaño exacto del fragmento
-                canvas.width = sourceWidth;
-                canvas.height = fragmentHeight;
-                
-                // Dibujar SOLO la porción correspondiente
-                ctx.drawImage(img, 0, sourceY, sourceWidth, fragmentHeight, 0, 0, sourceWidth, fragmentHeight);
-                
-                // Convertir el fragmento a imagen y agregarlo al PDF
-                const fragmentData = canvas.toDataURL('image/jpeg', 1.0);
-                doc.addImage(fragmentData, 'JPEG', margins.left, margins.top, imgWidth, currentHeight);
-                resolve();
-            };
+// Bloques que no se pueden cortar, con su posición (px) dentro del contenedor
+function collectPdfBlocks(root) {
+    const rootTop = root.getBoundingClientRect().top;
+    const blocks = [];
+    root.querySelectorAll('h1, h2, h3, p, li, .keep-together').forEach(el => {
+        const keepParent = el.parentElement ? el.parentElement.closest('.keep-together') : null;
+        if (keepParent && root.contains(keepParent)) return;   // ya cubierto por su bloque
+        if (el.tagName === 'P' && el.closest('li')) return;
+        const r = el.getBoundingClientRect();
+        if (r.height === 0) return;
+        blocks.push({
+            top: r.top - rootTop,
+            bottom: r.bottom - rootTop,
+            keepWithNext: /^H[1-3]$/.test(el.tagName)
         });
+    });
+    return blocks.sort((a, b) => a.top - b.top);
+}
 
-        // Actualizar contadores para la siguiente página
-        heightLeft -= currentHeight;
-        yPosition += currentHeight;
-        pageNum++;
+// Devuelve los cortes [{start, end}] en px; cada hoja tiene como máximo pagePx de alto
+function paginatePdf(blocks, totalPx, pagePx) {
+    const slices = [];
+    let start = 0;
+    for (let i = 0; i < blocks.length; i++) {
+        if (blocks[i].bottom - start <= pagePx) continue;
+        // El bloque no entra: cortar antes de él (y antes del título que lo precede)
+        let j = i;
+        while (j > 0 && blocks[j - 1].keepWithNext && blocks[j - 1].top > start + 1) j--;
+        const prevBottom = j > 0 ? blocks[j - 1].bottom : 0;
+        // Cortar en el espacio en blanco entre el bloque anterior y este, sin pasar el alto de la hoja
+        let cut = Math.max(prevBottom, Math.min(blocks[j].top - 2, start + pagePx));
+        if (cut <= start + 1) {
+            // Bloque más alto que una hoja: única situación en que se corta
+            cut = start + pagePx;
+            j = i;
+        }
+        slices.push({ start, end: cut });
+        start = cut;
+        i = j - 1;
+    }
+    while (totalPx - start > pagePx) { slices.push({ start, end: start + pagePx }); start += pagePx; }
+    if (totalPx - start > 1) slices.push({ start, end: totalPx });
+    return slices;
+}
+
+// Encabezado y pie en todas las hojas
+function drawPdfHeaderFooter(doc, lang, generatedAt) {
+    const W = doc.internal.pageSize.getWidth();
+    const H = doc.internal.pageSize.getHeight();
+    const m = PDF_MARGINS;
+    const total = doc.getNumberOfPages();
+    const subtitle = lang === 'es'
+        ? 'F612-IT-2 Rev. 1 · Acuerdo de Confidencialidad y Cláusulas de Seguridad'
+        : 'F612-IT-2 Rev. 1 · Non Disclosure Agreement and Security Clauses';
+    const footerLeft = lang === 'es'
+        ? `Prodismo SRL · F612-IT-2 · Documento generado el ${generatedAt}`
+        : `Prodismo SRL · F612-IT-2 · Document generated on ${generatedAt}`;
+    for (let i = 1; i <= total; i++) {
+        doc.setPage(i);
+        // Encabezado
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(30, 58, 138);
+        doc.text('PRODISMO SRL', m.left, 12);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(44, 62, 80);
+        doc.text('NDA · TISAX (AL2) · ISO/IEC 27001:2022', W - m.right, 12, { align: 'right' });
+        doc.setDrawColor(30, 58, 138); doc.setLineWidth(0.6);
+        doc.line(m.left, 14.5, W - m.right, 14.5);
+        doc.setTextColor(75, 85, 99);
+        doc.text(subtitle, m.left, 19);
+        // Pie
+        doc.setDrawColor(204, 204, 204); doc.setLineWidth(0.2);
+        doc.line(m.left, H - 13, W - m.right, H - 13);
+        doc.setFontSize(8); doc.setTextColor(75, 85, 99);
+        doc.text(footerLeft, m.left, H - 8.5);
+        doc.text(lang === 'es' ? `Página ${i} de ${total}` : `Page ${i} of ${total}`, W - m.right, H - 8.5, { align: 'right' });
     }
 }
 
-// Función principal para generar PDF
 async function generatePDF() {
-    const element = document.getElementById('previewContainer');
-    if (!element) return;
+    if (!document.getElementById('previewContainer')) return;
 
-    // Obtener datos actuales para el nombre del archivo
     const dataActual = getCurrentData();
     const proveedorName = dataActual.proveedor.replace(/\s/g, '_');
     const fechaCortaFile = dataActual.fechaCorta.replace(/\//g, '-');
     const filename = `Acuerdo_Confidencialidad_${proveedorName}_${fechaCortaFile}.pdf`;
-
-    // Configuración de márgenes (mm)
-    const margins = {
-        top: 14,
-        bottom: 12,
-        left: 12,
-        right: 10
-    };
-
-    // Obtener el HTML completo del contrato (incluyendo header y footer)
-    const contractHtml = generateContractHTML(dataActual, currentLang);
-    
-    // Crear un contenedor temporal con el contenido completo
-    const tempDiv = document.createElement('div');
-    tempDiv.style.backgroundColor = 'white';
-    tempDiv.style.padding = '0';
-    tempDiv.style.fontFamily = "'Times New Roman', 'Georgia', serif";
-    tempDiv.style.width = '100%';
-    tempDiv.style.maxWidth = '210mm';
-    tempDiv.style.margin = '0 auto';
-    
-    // Header personalizado
-    const headerDiv = document.createElement('div');
-    headerDiv.className = 'pdf-header';
-    headerDiv.style.marginBottom = '5px';
-    headerDiv.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 6px;">
-            <div style="font-weight: bold; font-size: 1rem; color: #1e3a8a;">PRODISMO SRL</div>
-            <div style="font-size: 0.75rem; color: #2c3e50;">NDA · TISAX(AL2) · ISO/IEC 27001:2022</div>
-        </div>
-        <div style="margin-top: 3px; font-size: 0.75rem; color: #4b5563;">F612-IT-2 Rev. 1 Acuerdo de Confidencialidad y Cláusulas de Seguridad</div>
-    `;
-    
-    // Footer con fecha y hora de generación
-    const now = new Date();
-    const fechaHoraGeneracion = now.toLocaleString('es-AR', {
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit', second: '2-digit'
+    const lang = currentLang;
+    const generatedAt = new Date().toLocaleString('es-AR', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
     });
-    const footerDiv = document.createElement('div');
-    footerDiv.className = 'pdf-footer';
-    footerDiv.style.marginTop = '10px';
-    footerDiv.style.borderTop = '1px solid #ccc';
-    footerDiv.style.paddingTop = '5px';
-    footerDiv.style.marginBottom = '8px';
-    footerDiv.style.textAlign = 'center';
-    footerDiv.style.fontSize = '9pt';
-    footerDiv.style.color = '#4b5563';
-    footerDiv.innerHTML = `<span>Prodismo SRL - F612-IT-2 Documento generado el ${fechaHoraGeneracion}</span>`;
-    
-    // Contenedor del contenido del contrato
-    const contentDiv = document.createElement('div');
-    contentDiv.innerHTML = contractHtml;
-    contentDiv.style.padding = '15px';
-    
-    tempDiv.appendChild(headerDiv);
-    tempDiv.appendChild(contentDiv);
-    tempDiv.appendChild(footerDiv);
-    
-    // Ocultar temporalmente en el DOM para capturar
-    tempDiv.style.position = 'absolute';
-    tempDiv.style.top = '-9999px';
-    tempDiv.style.left = '-9999px';
+
+    // Contenedor fuera de pantalla con los mismos estilos que la vista previa
+    const tempDiv = document.createElement('div');
+    tempDiv.className = 'contract-preview pdf-render';
+    Object.assign(tempDiv.style, {
+        position: 'absolute', left: '-10000px', top: '0',
+        width: PDF_RENDER_WIDTH_PX + 'px', padding: '0', margin: '0',
+        backgroundColor: 'white', fontFamily: "'Times New Roman', 'Georgia', serif"
+    });
+    tempDiv.innerHTML = generateContractHTML(dataActual, lang);
     document.body.appendChild(tempDiv);
-    
-    // Esperar un momento para que los estilos se apliquen
-    await new Promise(resolve => setTimeout(resolve, 600));
-    
+
     const btn = document.getElementById('generarPdfBtn');
     const originalText = btn.innerHTML;
     btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Generando PDF...';
     btn.disabled = true;
-    
+
     try {
         Swal.fire({
             title: 'Generando PDF',
@@ -604,36 +554,44 @@ async function generatePDF() {
             allowOutsideClick: false,
             didOpen: () => { Swal.showLoading(); }
         });
-        
-        // Capturar el contenedor con html2canvas
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const imgWidthMm = pageW - PDF_MARGINS.left - PDF_MARGINS.right;
+        const pxPerMm = PDF_RENDER_WIDTH_PX / imgWidthMm;
+        const pagePx = Math.floor((pageH - PDF_MARGINS.top - PDF_MARGINS.bottom) * pxPerMm);
+
+        const blocks = collectPdfBlocks(tempDiv);
         const canvas = await html2canvas(tempDiv, {
-            scale: 1.5, //2, (1.5-2-3)
+            scale: PDF_SCALE,
+            backgroundColor: '#ffffff',
             logging: false,
             useCORS: false,
-            letterRendering: true
+            windowWidth: 1280   // aplica el diseño de escritorio (firmas lado a lado)
         });
-        
-        // Eliminar el contenedor temporal del DOM
-        document.body.removeChild(tempDiv);
-        
-        const imgData = canvas.toDataURL('image/jpeg', 1.0);
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({
-            unit: 'mm',
-            format: 'a4',
-            orientation: 'portrait'
+        const totalPx = canvas.height / PDF_SCALE;
+        const slices = paginatePdf(blocks, totalPx, pagePx);
+
+        slices.forEach((s, idx) => {
+            if (idx > 0) doc.addPage();
+            const hPx = s.end - s.start;
+            const part = document.createElement('canvas');
+            part.width = canvas.width;
+            part.height = Math.ceil(hPx * PDF_SCALE);
+            const ctx = part.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, part.width, part.height);
+            ctx.drawImage(canvas, 0, Math.floor(s.start * PDF_SCALE), canvas.width, part.height, 0, 0, canvas.width, part.height);
+            doc.addImage(part.toDataURL('image/jpeg', 0.92), 'JPEG', PDF_MARGINS.left, PDF_MARGINS.top, imgWidthMm, hPx / pxPerMm);
         });
-        const pageHeight = doc.internal.pageSize.getHeight();
-        const pageWidth = doc.internal.pageSize.getWidth();
-        const imgWidth = pageWidth - margins.left - margins.right;
-        const imgHeight = (canvas.height * imgWidth) / canvas.width;
-        
-        // Agregar la imagen dividida en páginas
-        await addImagesToPdf(doc, imgData, imgWidth, imgHeight, pageHeight, margins);
-        
-        // Guardar el PDF
+
+        drawPdfHeaderFooter(doc, lang, generatedAt);
         doc.save(filename);
-        
+
         Swal.close();
         await Swal.fire({
             icon: 'success',
@@ -650,9 +608,8 @@ async function generatePDF() {
             text: 'Ocurrió un problema inesperado. Intente nuevamente.',
             confirmButtonColor: '#d33'
         });
-        // Asegurar que se elimine el contenedor temporal en caso de error
-        if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
     } finally {
+        if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
         btn.innerHTML = originalText;
         btn.disabled = false;
     }

@@ -71,11 +71,50 @@
             text-align: justify;
         }
 
+        /* Espacio entre cláusulas (1. PARTES, 2. OBJETO...) */
+        .contract-preview .nda-section {
+            margin-top: 1.25rem;
+        }
+
+        .contract-preview .nda-section > h2 {
+            margin-top: 0;
+            margin-bottom: 0.4rem;
+        }
+
+        .contract-preview p {
+            margin: 0.3rem 0;
+        }
+
+        .contract-preview ul {
+            margin: 0.3rem 0;
+        }
+
+        /* Bloque de firmas: nunca se parte entre hojas (PDF e impresión) */
+        .keep-together {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .signature-box {
+            flex: 1;
+            text-align: center;
+        }
+
+        .signature-space {
+            height: 70px;   /* lugar para firmar */
+        }
+
         .signature-line {
             border-top: 1px solid #000;
             width: 220px;
-            margin-top: 0.25rem;
-            margin-bottom: 0.25rem;
+            margin: 0 auto 0.25rem auto;
         }
 
         /* Estilos para el encabezado y pie de página del PDF (solo se añaden durante generación) */
