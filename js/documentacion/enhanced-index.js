@@ -14,7 +14,7 @@ const politicas = [
     { tipo: "Política", nombre: "Responsabilidades entre Proveedores Externos de Servicios de TI y la Propia Organización", codigo: "MC124-IT-1", revision: 2, fecha: "2026-11-10", areas: ["Todas"], complejidad: "Media" },
     { tipo: "Política", nombre: "Gestión de Activos de Información", codigo: "MC131-IT-1", revision: 1, fecha: "2026-01-05", areas: ["Todas"], complejidad: "Media" },
     { tipo: "Política", nombre: "Clasificación de Activos de Información", codigo: "MC132-IT-1", revision: 2, fecha: "2026-11-12", areas: ["Todas"], complejidad: "Media" },
-    { tipo: "Política", nombre: "Gestión de Servicios de TI Externos", codigo: "MC133-IT-1", revision: 2, fecha: "2026-11-13", areas: ["IT"], complejidad: "Alta" },
+    { tipo: "Política", nombre: "Gestión de Servicios de TI Externos", codigo: "MC133-IT-1", revision: 3, fecha: "2026-12-15", areas: ["IT"], complejidad: "Alta" },
     { tipo: "Política", nombre: "Gestión de Software Aprobado", codigo: "MC134-IT-1", revision: 2, fecha: "2026-11-13", areas: ["IT"], complejidad: "Alta" },
     { tipo: "Política", nombre: "Gestión de Riesgos de Seguridad de la Información", codigo: "MC141-IT-1", revision: 2, fecha: "2026-11-14", areas: ["IT"], complejidad: "Alta" },
     { tipo: "Política", nombre: "Auditorías Internas del SGSI", codigo: "MC151-IT-1", revision: 2, fecha: "2026-11-14", areas: ["IT"], complejidad: "Alta" },

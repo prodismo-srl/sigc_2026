@@ -69,11 +69,11 @@
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-calendar"></i>
-                                <span>Última revisión: 13/11/2026</span>
+                                <span>Última revisión: 15/12/2026</span>
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-file-alt"></i>
-                                <span>Rev. N°: 2</span>
+                                <span>Rev. N°: 3</span>
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-shield-alt"></i>
@@ -655,6 +655,7 @@
                                 <li>Está <strong>prohibido</strong> utilizar con información de la empresa o de clientes servicios no aprobados, por ejemplo: almacenamiento o correo personal, servicios públicos de transferencia de archivos (WeTransfer, Dropbox u otros) y software sin licencia o crackeado.</li>
                                 <li><strong>Inteligencia artificial:</strong> la única herramienta aprobada para información de la empresa es Microsoft Copilot (licencia solicitada por el supervisor). Las herramientas públicas gratuitas solo se usan con cuenta personal, sin ingresar información Restringida o Confidencial y sin conceder permisos de acceso al entorno Microsoft corporativo.</li>
                                 <li>IT verifica <strong>semestralmente</strong> que solo se usen servicios y software aprobados (aplicaciones de Entra ID, inventario de software de Defender for Endpoint / Wazuh, registros del firewall y mail general a usuarios con copia a Dirección) y registra el resultado en el <strong>F133-IT-3</strong> (<strong>Shadow IT</strong>).</li>
+                                <li>IT mantiene el <strong>F133-IT-4 Inventario de Proveedores Aprobados</strong>, con el aprobador y la fecha de aprobación de cada servicio (tomados del <strong>F133-IT-1</strong>), y el registro de los proveedores y servicios <strong>no aprobados o dados de baja</strong>. Se actualiza con cada alta, baja, reevaluación o servicio no autorizado detectado.</li>
                             </ul>
                         </section>
 
@@ -697,6 +698,7 @@
                                     <li><strong>F133-IT-1:</strong> Evaluación de Riesgos de Servicios de TI Externos.</li>
                                     <li><strong>F133-IT-2:</strong> Registro de Requisitos Legales, Reglamentarios y Contractuales.</li>
                                     <li><strong>F133-IT-3:</strong> Verificación de Servicios y Software No Aprobados (semestral).</li>
+                                    <li><strong>F133-IT-4:</strong> Inventario de Proveedores Aprobados (incluye proveedores no aprobados o dados de baja).</li>
                                     <li>Tickets o mails de solicitud y aprobación de servicios.</li>
                                     <li><strong>Lista de servicios aprobados</strong> publicada.</li>
                                     <li><strong>Contratos, NDA y términos de servicio</strong> revisados.</li>
@@ -868,6 +870,25 @@
                                 </span>
                                 <p class="text-gray-700 dark:text-gray-300 mt-2">[Registro de la verificación semestral. SharePoint IT – solicitar acceso al administrador de IT]</p>
                             </div>
+
+                            <!-- Anexo G -->
+                            <div class="p-4 bg-gray-50 rounded-lg dark:bg-gray-800 mt-3">
+                                Anexo G: <a href="#anexos"
+                                    title="F133-IT-4 Inventario de Proveedores Aprobados - Para tener acceso a este archivo, debe solicitar acceso al administrador de IT"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700
+                                        border border-blue-200 dark:border-gray-600 rounded-lg shadow hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer
+                                        group no-underline text-blue-700 dark:text-blue-300 text-sm font-semibold ml-2">
+                                    <i class="fas fa-file-excel text-green-500"></i>
+                                    <span
+                                        class="bg-white dark:bg-gray-600 text-blue-800 dark:text-white px-2 py-0.5 rounded border border-blue-300 dark:border-gray-500">
+                                        F133-IT-4
+                                    </span>
+                                    Inventario de Proveedores Aprobados
+                                    <i
+                                        class="fas fa-external-link-alt text-blue-400 group-hover:text-blue-600 text-xs transition-colors duration-300 ml-1"></i>
+                                </a>
+                                <p class="text-gray-700 dark:text-gray-300 mt-2">[Hoja 1: proveedores aprobados, servicios que prestan, quién los aprobó y cuándo. Hoja 2: proveedores no aprobados o dados de baja.]</p>
+                            </div>
                             </div>
                         </section>
 
@@ -914,12 +935,21 @@
                                         </tr>
                                         <tr>
                                             <td
-                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-300 dark:text-white">
                                                 2</td>
                                             <td
-                                                class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                                                class="px-6 py-4 whitespace-nowrap text-sm text-gray-300 dark:text-gray-300">
                                                 13/11/2026</td>
-                                            <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300">Necesidad de protección alineada con MC132-IT-1; servicios vigentes actualizados (SE-01 a SE-19, baja de Enter-Geminus); Lista de Servicios Aprobados publicada en el portal; solicitud por ticket o mail; reglas de uso de IA (Copilot); verificación semestral F133-IT-3; informe en la revisión por la dirección.</td>
+                                            <td class="px-6 py-4 text-sm text-gray-300 dark:text-gray-300">Necesidad de protección alineada con MC132-IT-1; servicios vigentes actualizados (SE-01 a SE-19, baja de Enter-Geminus); Lista de Servicios Aprobados publicada en el portal; solicitud por ticket o mail; reglas de uso de IA (Copilot); verificación semestral F133-IT-3; informe en la revisión por la dirección.</td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                                3</td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                                                15/12/2026</td>
+                                            <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300">Nuevo Anexo G: F133-IT-4 Inventario de Proveedores Aprobados (proveedores aprobados con aprobador y fecha, y proveedores no aprobados o dados de baja); referencias agregadas en §10 y §13.1.</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1046,7 +1076,7 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Rev. N°:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">2</span>
+                                <span class="font-medium text-gray-900 dark:text-white">3</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Estado:</span>
@@ -1062,11 +1092,11 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Última revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">13/11/2026</span>
+                                <span class="font-medium text-gray-900 dark:text-white">15/12/2026</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Próxima revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">13/11/2027</span>
+                                <span class="font-medium text-gray-900 dark:text-white">15/12/2027</span>
                             </div>
                         </div>
                     </div>
