@@ -69,11 +69,11 @@
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-calendar"></i>
-                                <span>Última revisión: 15/12/2026</span>
+                                <span>Última revisión: 21/12/2026</span>
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-file-alt"></i>
-                                <span>Rev. N°: 3</span>
+                                <span>Rev. N°: 4</span>
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-shield-alt"></i>
@@ -196,6 +196,7 @@
                                         <li>Realizar o aprobar la evaluación de riesgos de cada servicio (<strong>F133-IT-1</strong>).</li>
                                         <li>Decidir la aprobación de uso de servicios con riesgo residual Bajo o Medio.</li>
                                         <li>Mantener la lista de servicios aprobados y detectar el uso de servicios no autorizados.</li>
+                                        <li>Verificar la firma del representante legal y la vigencia del acuerdo de confidencialidad de cada proveedor, y registrarlo, <strong>antes</strong> de otorgar acceso al alcance.</li>
                                     </ul>
                                 </div>
                                 <div
@@ -204,6 +205,7 @@
                                     <ul class="list-disc pl-5 text-gray-700 dark:text-gray-300 space-y-3 mt-2">
                                         <li>Identificar los requisitos legales, reglamentarios y contractuales aplicables (<strong>F133-IT-2</strong>).</li>
                                         <li>Revisar que los contratos con proveedores incluyan las cláusulas de seguridad obligatorias.</li>
+                                        <li>Confirmar, ante dudas, las facultades del firmante del proveedor.</li>
                                     </ul>
                                 </div>
                                 <div
@@ -244,6 +246,7 @@
                                 <li>Los requisitos de seguridad se <strong>implementan antes</strong> de la puesta en uso, o se aplica una restricción temporal aprobada.</li>
                                 <li>Los servicios se <strong>reevalúan</strong> periódicamente y ante cambios en el servicio, en el proveedor o en la información procesada.</li>
                                 <li>La distribución de responsabilidades entre PRODISMO SRL y el proveedor se gestiona según la política <strong>MC124-IT-1</strong>.</li>
+                                <li><strong>No se otorga acceso al alcance</strong> (información, red, sistemas o instalaciones) a ningún proveedor hasta <strong>verificar</strong> la firma del representante legal y la vigencia del acuerdo de confidencialidad, y <strong>registrarlo</strong> (P133-IT-1 §5.6).</li>
                             </ul>
                         </section>
 
@@ -426,7 +429,7 @@
                                 <p class="text-gray-700 dark:text-gray-300 mb-4">Para servicios con necesidad de protección Alto o Muy alto, el contrato, la orden de compra o los términos aceptados deben contemplar:</p>
                                 <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3">
                                     <li><strong>Protección de datos:</strong> cifrado en tránsito y en reposo, y cumplimiento de la Ley 25.326 cuando corresponda.</li>
-                                    <li><strong>Confidencialidad:</strong> NDA firmado por el proveedor.</li>
+                                    <li><strong>Confidencialidad:</strong> NDA <strong>F612-IT-2</strong> o cláusula de confidencialidad del contrato, firmado por el representante legal o apoderado del proveedor, vigente, y verificado y registrado en el <strong>F612-IT-3</strong> y el <strong>F133-IT-4</strong> antes de otorgar acceso.</li>
                                     <li><strong>Respuesta a incidentes:</strong> notificación de brechas en un plazo máximo de <strong>24 horas</strong>.</li>
                                     <li><strong>Auditoría y evidencias:</strong> derecho a solicitar evidencias de cumplimiento o a auditar, incluso por requerimiento de clientes.</li>
                                     <li><strong>Ubicación de los datos y subcontratación:</strong> informadas y aprobadas.</li>
@@ -667,6 +670,7 @@
                             </h2>
                             <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3">
                                 <li>Los requisitos definidos en la evaluación se implementan antes de la puesta en uso del servicio.</li>
+                                <li>Antes de otorgar cualquier acceso al alcance, IT verifica la firma del representante legal y la vigencia del acuerdo de confidencialidad del proveedor y lo registra (tipo de acuerdo, firmantes, fecha, vigencia y enlace a la copia firmada). Si el acuerdo vence o no puede verificarse, los accesos se suspenden hasta regularizarlo.</li>
                                 <li>La responsabilidad de cada requisito (PRODISMO SRL o proveedor) se registra en el <strong>F124-IT-1</strong> y la configuración segura en el <strong>F124-IT-3</strong>, según <strong>MC124-IT-1</strong>.</li>
                                 <li>El IT Manager verifica la implementación y registra la aprobación de uso en el <strong>F133-IT-1</strong>.</li>
                                 <li>Los usuarios del servicio reciben las indicaciones de uso seguro necesarias (por ejemplo, no compartir enlaces públicos en SharePoint).</li>
@@ -702,6 +706,7 @@
                                     <li>Tickets o mails de solicitud y aprobación de servicios.</li>
                                     <li><strong>Lista de servicios aprobados</strong> publicada.</li>
                                     <li><strong>Contratos, NDA y términos de servicio</strong> revisados.</li>
+                                    <li><strong>F612-IT-3:</strong> Registro de Acuerdos de Confidencialidad (firmantes, fecha, vigencia y enlace a la copia firmada).</li>
                                     <li><strong>F124-IT-1</strong> y <strong>F124-IT-3</strong> (responsabilidades y configuración, según MC124-IT-1).</li>
                                 </ul>
                             </div>
@@ -729,6 +734,7 @@
                                     <ul class="list-circle pl-5 mt-2 space-y-3">
                                         <li>Servicios de TI externos en uso con evaluación de riesgos aprobada: Objetivo 100%.</li>
                                         <li>Servicios con requisitos legales y contractuales registrados: Objetivo 100%.</li>
+                                        <li>Proveedores con acceso al alcance con acuerdo de confidencialidad firmado, vigente y registrado: Objetivo 100%.</li>
                                         <li>Servicios con riesgo residual Alto sin tratamiento ni aceptación: Objetivo 0.</li>
                                         <li>Casos de servicios no autorizados detectados y resueltos: Objetivo 100%.</li>
                                     </ul>
@@ -944,12 +950,21 @@
                                         </tr>
                                         <tr>
                                             <td
-                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-300 dark:text-white">
                                                 3</td>
                                             <td
-                                                class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                                                class="px-6 py-4 whitespace-nowrap text-sm text-gray-300 dark:text-gray-300">
                                                 15/12/2026</td>
-                                            <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300">Nuevo Anexo G: F133-IT-4 Inventario de Proveedores Aprobados (proveedores aprobados con aprobador y fecha, y proveedores no aprobados o dados de baja); referencias agregadas en §10 y §13.1.</td>
+                                            <td class="px-6 py-4 text-sm text-gray-300 dark:text-gray-300">Nuevo Anexo G: F133-IT-4 Inventario de Proveedores Aprobados (proveedores aprobados con aprobador y fecha, y proveedores no aprobados o dados de baja); referencias agregadas en §10 y §13.1.</td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                                4</td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                                                21/12/2026</td>
+                                            <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300">Acción correctiva del hallazgo DNV GERARR-0001-3564023 (VDA ISA 1.2.4): no se otorga acceso al alcance hasta verificar (firma del representante legal y vigencia) y registrar el acuerdo de confidencialidad firmado (§5, §6, §8.2, §11); registro F612-IT-3 (§13.1) e indicador de seguimiento (§14).</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1076,7 +1091,7 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Rev. N°:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">3</span>
+                                <span class="font-medium text-gray-900 dark:text-white">4</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Estado:</span>
@@ -1092,11 +1107,11 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Última revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">15/12/2026</span>
+                                <span class="font-medium text-gray-900 dark:text-white">21/12/2026</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Próxima revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">15/12/2027</span>
+                                <span class="font-medium text-gray-900 dark:text-white">21/12/2027</span>
                             </div>
                         </div>
                     </div>
