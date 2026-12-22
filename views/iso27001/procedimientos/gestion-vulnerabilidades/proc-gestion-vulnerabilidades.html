@@ -70,11 +70,11 @@
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-calendar"></i>
-                                <span>Última revisión: 19/11/2026</span>
+                                <span>Última revisión: 22/12/2026</span>
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-file-alt"></i>
-                                <span>Rev. N°: 2</span>
+                                <span>Rev. N°: 3</span>
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-shield-alt"></i>
@@ -133,7 +133,7 @@
                                         <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300 align-top">Emiliano Ferrari / Germán Montalbetti</td>
                                     </tr>
                                     <tr>
-                                        <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white align-top">Cargar los hallazgos del pentest externo</td>
+                                        <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white align-top">Registrar los hallazgos del pentest externo, de escaneos y de auditorías técnicas en el F525-IT-2 y el F151-IT-4, con responsable y fecha compromiso dentro del plazo, y evaluar su riesgo en la M141-IT-1</td>
                                         <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300 align-top">Al recibir el informe</td>
                                         <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300 align-top">Germán Montalbetti</td>
                                     </tr>
@@ -148,7 +148,7 @@
                                 class="bg-primary-100 text-white-800 rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3 dark:bg-primary-900 dark:text-white-200">4</span>
                             EVALUACIÓN Y PRIORIZACIÓN
                         </h2>
-                        <ol class="list-decimal pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Tomar el CVSS que informa Wazuh o el NVD y ajustar la prioridad con la <strong>M525-IT-1</strong>: exposición a Internet, información confidencial, explotación activa (lista KEV de CISA), importancia del sistema.</li><li>Definir el plazo según la MC525-IT-1 §7 (72 h, 7, 30 o 90 días, o próximo ciclo).</li><li>Registrar en el <strong>F525-IT-2</strong> las vulnerabilidades urgentes, críticas y altas una por una; las medias y bajas se agrupan por programa.</li></ol>                        <p class="text-gray-700 dark:text-gray-300 mb-4">Calculadora y ejemplo de puntuación:</p><div class="p-4 bg-gray-50 rounded-lg dark:bg-gray-800 my-3"><a href="https://www.first.org/cvss/calculator/4.0" target="_blank" class="text-primary-600 dark:text-primary-400 font-semibold"><img src="../../../../images/iso27001/Calculator_CVSS4-0.png" class="inline h-8 mr-2 rounded" alt="CVSS 4.0">Calculadora CVSS 4.0</a></div><div class="bg-blue-50 rounded-lg dark:bg-blue-900/20 p-4 border-l-4 border-blue-400"><img src="../../../../images/iso27001/Img_Calculator_CVSS4-0.png" alt="Ejemplo de puntuación CVSS" class="w-full h-auto"></div>
+                        <ol class="list-decimal pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Tomar el CVSS que informa Wazuh o el NVD y ajustar la prioridad con la <strong>M525-IT-1</strong>: exposición a Internet, información confidencial, explotación activa (lista KEV de CISA), importancia del sistema.</li><li>Definir el plazo máximo según la MC525-IT-1 §7, contado desde la detección o la recepción del informe: urgente 72 h; crítica 7 días; alta 30 días; media 90 días; baja 180 días.</li><li>Registrar en el <strong>F525-IT-2</strong> las vulnerabilidades urgentes, críticas y altas una por una; las medias y bajas se agrupan por programa.</li></ol>                        <p class="text-gray-700 dark:text-gray-300 mb-4">Calculadora y ejemplo de puntuación:</p><div class="p-4 bg-gray-50 rounded-lg dark:bg-gray-800 my-3"><a href="https://www.first.org/cvss/calculator/4.0" target="_blank" class="text-primary-600 dark:text-primary-400 font-semibold"><img src="../../../../images/iso27001/Calculator_CVSS4-0.png" class="inline h-8 mr-2 rounded" alt="CVSS 4.0">Calculadora CVSS 4.0</a></div><div class="bg-blue-50 rounded-lg dark:bg-blue-900/20 p-4 border-l-4 border-blue-400"><img src="../../../../images/iso27001/Img_Calculator_CVSS4-0.png" alt="Ejemplo de puntuación CVSS" class="w-full h-auto"></div>
                     </section>
 
                     <section id="mitigacion-correccion" class="mb-12 scroll-mt-20">
@@ -217,7 +217,7 @@
                                 class="bg-primary-100 text-white-800 rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3 dark:bg-primary-900 dark:text-white-200">7</span>
                             EXCEPCIONES Y RIESGO ACEPTADO
                         </h2>
-                        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Si una vulnerabilidad no se puede corregir en el plazo, registrar en el F525-IT-2: motivo, medidas de mitigación, nueva fecha y aprobación del RSI.</li><li>Un riesgo aceptado se revisa como máximo cada 6 meses; los de sistemas sin soporte se informan a la Alta Dirección.</li></ul>
+                        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Si una vulnerabilidad no se puede corregir en el plazo, el RSI propone la prórroga y la <strong>Alta Dirección acepta formalmente el riesgo en el F141-IT-2</strong> (motivo, medidas de mitigación y nueva fecha). Sin esa aceptación no hay prórroga. Se registra en el F525-IT-2 y, si el hallazgo proviene de una prueba o auditoría, en el F151-IT-4.</li><li>Un riesgo aceptado se revisa como máximo cada 6 meses; los de sistemas sin soporte se informan a la Alta Dirección.</li></ul>
                     </section>
 
                     <section id="monitorizacion-continua" class="mb-12 scroll-mt-20">
@@ -226,7 +226,7 @@
                                 class="bg-primary-100 text-white-800 rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3 dark:bg-primary-900 dark:text-white-200">8</span>
                             VERIFICACIÓN MENSUAL
                         </h2>
-                        <ol class="list-decimal pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Exportar de Wazuh la cantidad de vulnerabilidades críticas y altas abiertas por sistema.</li><li>Registrar en la hoja "Resumen mensual" del F525-IT-2: abiertas, corregidas en el mes, vencidas, excepciones vigentes y equipos sin el parche de Windows del mes.</li><li>El RSI revisa y firma el resumen (V-03).</li></ol>
+                        <ol class="list-decimal pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Exportar de Wazuh la cantidad de vulnerabilidades críticas y altas abiertas por sistema.</li><li>Registrar en la hoja "Resumen mensual" del F525-IT-2: abiertas, corregidas en el mes, vencidas, excepciones vigentes y equipos sin el parche de Windows del mes.</li><li>El RSI revisa y firma el resumen (V-03). Las vulnerabilidades vencidas sin prórroga aceptada se informan a la Alta Dirección.</li></ol>
                     </section>
 
                     <section id="resumen-documentacion" class="mb-12 scroll-mt-20">
@@ -250,6 +250,10 @@
                                     </tr>
                                     <tr>
                                         <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white align-top">F525-IT-2 Registro de Vulnerabilidades y Parches</td>
+                                        <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300 align-top">3 años</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white align-top">F141-IT-2 Aceptación de Riesgos (prórrogas y excepciones)</td>
                                         <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300 align-top">3 años</td>
                                     </tr>
                                     <tr>
@@ -287,10 +291,15 @@
                                         <td class="px-4 py-4 whitespace-nowrap text-sm">6/3/2026</td>
                                         <td class="px-4 py-4 text-sm">Revisión completa del documento</td>
                                     </tr>
+                                    <tr class="text-gray-400 dark:text-white dark:bg-gray-800">
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium">2</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm">19/11/2026</td>
+                                        <td class="px-4 py-4 text-sm">Nuevo título; unifica el P525-IT-2 (aplicación de parches). Inventario F525-IT-1; identificación con Wazuh, boletín de Microsoft, proveedores y pentest; priorización con plazos únicos; aplicación de parches con prueba, verificación y vuelta atrás; ciclo mensual de Windows; urgencias de 72 h; proveedores; excepciones en el F525-IT-2; verificación mensual. Se quitan OpenVAS/Nessus, npm audit de la aplicación interna, auditorías trimestrales, réplica de pruebas, ventanas de mantenimiento no aplicadas, WSUS, Configuration Manager, Ansible, Satellite, ManageEngine, Ivanti, Azure Update Management, integración con STI, informes trimestrales y el F525-IT-3.</td>
+                                    </tr>
                                     <tr>
-                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">2</td>
-                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">19/11/2026</td>
-                                        <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300">Nuevo título; unifica el P525-IT-2 (aplicación de parches). Inventario F525-IT-1; identificación con Wazuh, boletín de Microsoft, proveedores y pentest; priorización con plazos únicos; aplicación de parches con prueba, verificación y vuelta atrás; ciclo mensual de Windows; urgencias de 72 h; proveedores; excepciones en el F525-IT-2; verificación mensual. Se quitan OpenVAS/Nessus, npm audit de la aplicación interna, auditorías trimestrales, réplica de pruebas, ventanas de mantenimiento no aplicadas, WSUS, Configuration Manager, Ansible, Satellite, ManageEngine, Ivanti, Azure Update Management, integración con STI, informes trimestrales y el F525-IT-3.</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">3</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">22/12/2026</td>
+                                        <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300">Acción correctiva del hallazgo DNV GERARR-0002-3564023 (VDA ISA 5.2.6): plazos máximos desde la detección o la recepción del informe (crítica 7 días, alta 30, media 90, baja 180; urgente 72 h) (§4); registro de los hallazgos de pentest, escaneos y auditorías al recibir el informe en F525-IT-2, F151-IT-4 y M141-IT-1 (§3); prórrogas solo con aceptación formal del riesgo por la Alta Dirección en el F141-IT-2 (§7); vencidas informadas a la Alta Dirección (§8); registro F141-IT-2 (§9).</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -441,7 +450,7 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Rev. N°</span>
-                                <span class="font-medium text-gray-900 dark:text-white">2</span>
+                                <span class="font-medium text-gray-900 dark:text-white">3</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Estado:</span>
@@ -457,11 +466,11 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Última revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">19/11/2026</span>
+                                <span class="font-medium text-gray-900 dark:text-white">22/12/2026</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Próxima revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">19/11/2027</span>
+                                <span class="font-medium text-gray-900 dark:text-white">22/12/2027</span>
                             </div>
                         </div>
                     </div>
