@@ -70,7 +70,7 @@
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-calendar"></i>
-                                <span>Última revisión: 21/12/2026</span>
+                                <span>Última revisión: 22/12/2026</span>
                             </div>
                             <div class="flex items-center space-x-1">
                                 <i class="fas fa-file-alt"></i>
@@ -221,14 +221,15 @@
                                 </tbody>
                             </table>
                         </div>
-                        <p class="text-gray-700 dark:text-gray-300 mb-4">La decisión, quién aprueba y la fecha se registran en el F133-IT-1, y se responde al solicitante por el mismo ticket o mail.</p>
+                        <div class="p-4 mb-4 border-l-4 border-primary-500 bg-gray-50 rounded-lg text-gray-700 dark:bg-gray-800 dark:text-gray-300"><strong>Condición previa a la puesta en uso:</strong> ningún servicio de TI externo se pone en uso (ni se carga información en él) sin un <strong>registro de aprobación firmado</strong>.</div>
+                        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>La decisión, quién aprueba y la fecha se registran en el F133-IT-1, en la fila del servicio, el mismo día de la decisión.</li><li>La aprobación se firma en forma individual por servicio: firma del aprobador (manuscrita o digital) o referencia al mail o ticket de aprobación emitido por el aprobador, registrada en la columna "Solicitud (ticket / mail)". La firma global del formulario no reemplaza la aprobación de los servicios aprobados con posterioridad a ella.</li><li>Las reevaluaciones (§5.8) y las bajas (§5.9) también se registran con aprobación firmada.</li><li>Se responde al solicitante por el mismo ticket o mail.</li></ul>
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">5.6. Implementación</h3>
                         <div class="p-4 mb-4 border-l-4 border-primary-500 bg-gray-50 rounded-lg text-gray-700 dark:bg-gray-800 dark:text-gray-300"><strong>Condición previa al acceso:</strong> no se otorga acceso al alcance (información, red, sistemas o instalaciones de PRODISMO SRL) a ningún proveedor hasta que el IT Manager o el Admin IT haya <strong>verificado</strong> y <strong>registrado</strong> el acuerdo de confidencialidad firmado.</div>
                         <p class="text-gray-700 dark:text-gray-300 mb-4">Verificación del acuerdo de confidencialidad (NDA F612-IT-2 o cláusula contractual):</p>
                         <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-4"><li><strong>Firma:</strong> firmado por el representante legal o apoderado del proveedor y por PRODISMO SRL (firma manuscrita o digital). No se aceptan copias sin firma ni borradores.</li><li><strong>Vigencia:</strong> acuerdo vigente a la fecha del acceso; si el contrato se perfecciona por aceptación (por ejemplo, con el alta del servicio), se registra la fecha de aceptación y el plazo.</li><li><strong>Contenido mínimo:</strong> obligación de confidencialidad que subsista a la finalización y, para necesidad Alto o Muy alto, las cláusulas de MC133-IT-1 §8.2.</li><li><strong>Registro:</strong> en el <strong>F612-IT-3</strong> y en el <strong>F133-IT-4</strong> se anota tipo de acuerdo (NDA o cláusula), documento, firmantes, fecha de firma, vigencia y enlace a la copia firmada en SharePoint IT.</li><li>Recién entonces se crean las cuentas, accesos VPN o permisos del proveedor (F412-IT-1). Si el acuerdo vence o no puede verificarse, se suspenden los accesos hasta regularizarlo.</li></ul>
                         <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Antes de cargar información: cuentas corporativas, MFA cuando el servicio lo ofrezca, permisos mínimos y configuración segura (F124-IT-3).</li><li>Responsabilidades entre PRODISMO SRL y el proveedor registradas en el F124-IT-1 (MC124-IT-1).</li><li>Indicaciones de uso seguro a los usuarios (por ejemplo, no compartir enlaces públicos de SharePoint).</li></ul>
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">5.7. Registro y publicación</h3>
-                        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Alta del servicio en el F124-IT-1 (ID SE-xx) y, si corresponde, en el F131-IT-1 (software y plataformas).</li><li>Publicación en la <a href="../../documentacion/gestion-activos/servicios-aprobados.html" class="text-primary-600 underline">Lista de Servicios Aprobados</a> con el nivel máximo de información permitido.</li></ul>
+                        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Alta del servicio en el F124-IT-1 (ID SE-xx) y, si corresponde, en el F131-IT-1 (software y plataformas).</li><li>Publicación en la <a href="../../documentacion/gestion-activos/servicios-aprobados.html" class="text-primary-600 underline">Lista de Servicios Aprobados</a> con el nivel máximo de información permitido.</li><li><strong>Servicios SaaS / nube con términos estándar</strong> (aceptados electrónicamente, no negociables): se archiva en SharePoint IT una <strong>copia fechada (PDF)</strong> de los términos aceptados (acuerdo de suscripción, términos de servicio, política de privacidad o de seguridad del proveedor) y se vincula en el F133-IT-1, columna "Certificaciones / evidencias del proveedor". El nombre del archivo incluye el ID del servicio y la fecha de descarga (por ejemplo, SE-18_Microsoft_Online_Subscription_Agreement_2026-12-22.pdf).</li><li>Ante cada reevaluación o cambio de los términos publicados se archiva una nueva copia fechada, conservando las anteriores.</li></ul>
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">5.8. Reevaluación</h3>
                         <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-3 mb-6"><li>Cada 12 meses para necesidad Muy alto o Alto y cada 24 meses para Normal (fecha calculada en el F133-IT-1).</li><li>Antes de procesar información de mayor nivel que el aprobado, ante cambios del servicio o del proveedor (incluido un cambio de razón social o de denominación) y ante incidentes.</li><li>En cada reevaluación se confirma que el acuerdo de confidencialidad sigue firmado y vigente.</li></ul>
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">5.9. Baja del servicio</h3>
@@ -336,8 +337,8 @@
                                     </tr>
                                     <tr>
                                         <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">3</td>
-                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">21/12/2026</td>
-                                        <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300">Acción correctiva del hallazgo DNV GERARR-0001-3564023 (VDA ISA 1.2.4): no se otorga acceso al alcance hasta verificar (firma del representante legal y vigencia) y registrar el acuerdo de confidencialidad firmado (§5.6); definición del acuerdo en §5.4; responsabilidades (§4); confirmación en la reevaluación (§5.8); verificación semestral (§7) y registros F612-IT-3 / F133-IT-4 (§3, §8).</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">22/12/2026</td>
+                                        <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300">Acción correctiva del hallazgo DNV GERARR-0001-3564023 (VDA ISA 1.2.4): no se otorga acceso al alcance hasta verificar (firma del representante legal y vigencia) y registrar el acuerdo de confidencialidad firmado (§5.6); definición del acuerdo en §5.4; responsabilidades (§4); confirmación en la reevaluación (§5.8); verificación semestral (§7) y registros F612-IT-3 / F133-IT-4 (§3, §8). Acción correctiva de la observación DNV GERARR-0003-3564023 (VDA ISA 1.3.3): ningún servicio se pone en uso sin registro de aprobación firmado, con aprobación individual por servicio (§5.5); para servicios SaaS / nube con términos estándar, copia fechada (PDF) de los términos aceptados vinculada en el F133-IT-1, columna "Certificaciones / evidencias" (§5.7).</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -478,11 +479,11 @@
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Última revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">21/12/2026</span>
+                                <span class="font-medium text-gray-900 dark:text-white">22/12/2026</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-gray-600 dark:text-gray-400">Próxima revisión:</span>
-                                <span class="font-medium text-gray-900 dark:text-white">21/12/2027</span>
+                                <span class="font-medium text-gray-900 dark:text-white">22/12/2027</span>
                             </div>
                         </div>
                     </div>
